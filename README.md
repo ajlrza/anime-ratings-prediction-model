@@ -1,37 +1,45 @@
-# 🎬 Anime Rating Predictor
+# Anime Rating Predictor
+A Python script that uses CatBoost to predict user ratings for anime based on metadata like studio, genre, and episode count.
 
-A machine learning script that predicts the overall user rating of an anime based on its core characteristics. 
+## Overview
+This project pulls an anime dataset from Hugging Face and trains a regression model to estimate a show's final score. Because most of the inputs are categorical text, it uses CatBoost to handle them directly without needing manual one-hot encoding.
 
-## 📖 Overview
-Ever wonder what makes a top-tier anime? Is it the studio (MAPPA vs. Mushi Production), the genre, or the themes? This repository contains a Python pipeline that pulls an anime dataset from Hugging Face and trains a model to predict an anime's final rating based on 10 distinct features. 
+## What it does
+* **Data Loading:** Downloads the dataset directly from Hugging Face and handles basic file-reading errors.
+* **Preprocessing:** Fills in missing target ratings using the dataset's mean score.
+* **Model Training:** Trains a `CatBoostRegressor` using an 80/20 train-test split for 1,000 iterations.
+* **Evaluation & Plotting:** Outputs predicted scores for the test set and generates a `matplotlib` bar chart showing which features had the biggest impact on the predictions.
 
-## ✨ Features
-* **Automated Data Loading:** Fetches the anime dataset directly from Hugging Face.
-* **CatBoost Regression:** Utilizes a `CatBoostRegressor` to natively handle categorical text features like `Main_Studio`, `Genre`, and `Protagonist_Ethnicity` without manual encoding.
-* **Smart Imputation:** Automatically fills missing ratings with the dataset's average rating before training.
-* **Feature Importance Visualization:** Generates a `matplotlib` plot to reveal which factors actually carry the most weight when determining a show's rating.
+## Requirements
+* Python 3.x
+* `pandas`
+* `scikit-learn`
+* `catboost`
+* `matplotlib`
 
-## 🛠️ Tech Stack
-* **Python**
-* **Pandas** (Data manipulation and CSV I/O)
-* **Scikit-learn** (Train/test splitting)
-* **CatBoost** (Gradient boosting regression model)
-* **Matplotlib** (Data visualization)
-
-## 🚀 Usage
-
-1. Clone this repository to your local machine.
-2. Install the required dependencies:
+## Setup & Usage
+1. Clone the repo:
+   ```bash
+   git clone <your-repo-url>
+   cd <your-repo-folder>
+   ```
+2. Install the dependencies:
    ```bash
    pip install pandas scikit-learn catboost matplotlib
    ```
-3. Run the script. The model will:
-   * Ingest the CSV data (with robust error handling!).
-   * Impute any missing data.
-   * Train on an 80/20 train-test split over 1000 iterations.
-   * Output the predicted ratings array for the test set.
-   * Display a feature importance graph.
+3. Run the script:
+   ```bash
+   python main.py
+   ```
+   *(Note: Update `main.py` above to match your actual filename.)*
 
-## 📊 Model Inputs
-The model trains on the following features to make its predictions:
-`Genre`, `Subgenres`, `Setting`, `Protagonist_Demographics`, `Protagonist_Gender`, `Protagonist_Ethnicity`, `Main_Studio`, `Theme1`, `Theme2`, and `Number_of_Episodes`.
+## Features Used
+The model trains on these 10 columns from the dataset:
+* `Genre` & `Subgenres`
+* `Theme1` & `Theme2`
+* `Main_Studio`
+* `Setting`
+* `Number_of_Episodes`
+* `Protagonist_Demographics`
+* `Protagonist_Gender`
+* `Protagonist_Ethnicity`
